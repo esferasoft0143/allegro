@@ -1,0 +1,216 @@
+/* Continuous blue surfaces using the existing brand palette. Each section
+   begins and ends at the same navy, avoiding hard colour boundaries. */
+.ae-home > .ae-section:not(#book) {
+    background: linear-gradient(180deg, var(--walnut) 0%, var(--walnut-2) 42%, var(--walnut-2) 58%, var(--walnut) 100%);
+    border-top-color: transparent;
+}
+.ae-home > #story.ae-section,
+.ae-home > #why-allegro.ae-section,
+.ae-home > #engineering-support.ae-section,
+.ae-inner-page .ae-home > #vision-mission.ae-section,
+.ae-inner-page .ae-home > .ae-extra-support.ae-section {
+    background: linear-gradient(180deg, var(--walnut), var(--travertine) 48%, var(--walnut));
+    border-top-color: transparent;
+}
+.ae-home > #experience.ae-section,
+.ae-home > #oem-partners.ae-section {
+    background: var(--walnut);
+    border-top-color: transparent;
+}
+.ae-inner-page .ae-home > #book.ae-section {border-top-color:transparent;}
+.ae-inner-page .ae-contact-page .ae-contact-location {
+    background: linear-gradient(145deg, var(--walnut-2), var(--travertine), var(--walnut-2));
+}
+/* Shared CTA hover: same approved homepage colour sweep, on every template.
+   Do not target navigation links, slider controls or hamburger controls. */
+body.hesper-page header.top .cta,
+body.hesper-page .ae-home .ae-button,
+body.hesper-page .ae-home #story .ae-link {
+    border-radius: 0;
+    background: linear-gradient(90deg, #b0cce0 50%, #29b9f1 50%);
+    background-size: 200% 100%;
+    background-position: 100% 0;
+    color: #061c3b;
+    transition: background-position .45s cubic-bezier(.22,1,.36,1), color .25s;
+    text-decoration: none;
+}
+body.hesper-page .ae-home #story .ae-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 24px;
+}
+body.hesper-page header.top .cta:is(:hover,:focus-visible),
+body.hesper-page .ae-home .ae-button:is(:hover,:focus-visible),
+body.hesper-page .ae-home #story .ae-link:is(:hover,:focus-visible) {
+    background-position: 0 0;
+    color: #061c3b;
+    transform: none;
+    text-decoration: none;
+}
+body.hesper-page header.top .cta svg,
+body.hesper-page .ae-home .ae-button svg,
+body.hesper-page .ae-home #story .ae-link svg { transition: transform .35s ease; }
+body.hesper-page header.top .cta:is(:hover,:focus-visible) svg,
+body.hesper-page .ae-home .ae-button:is(:hover,:focus-visible) svg,
+body.hesper-page .ae-home #story .ae-link:is(:hover,:focus-visible) svg { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) {
+    body.hesper-page header.top .cta,
+    body.hesper-page .ae-home .ae-button,
+    body.hesper-page .ae-home #story .ae-link,
+    body.hesper-page header.top .cta svg,
+    body.hesper-page .ae-home .ae-button svg,
+    body.hesper-page .ae-home #story .ae-link svg { transition: none; }
+}
+body.hesper-page header.top .cta,
+body.hesper-page .ae-home .ae-button,
+body.hesper-page .ae-home #story .ae-link {
+    background-image: linear-gradient(90deg, #f3fbff 50%, #29b9f1 50%);
+}
+body.hesper-page .ae-home .ae-button,
+body.hesper-page .ae-home #story .ae-link {
+    background-image: linear-gradient(90deg, #f3fbff 50%, #29b9f1 50%);
+}
+
+
+/* Allegro global header — opaque, minimal bar and editorial navigation panel. */
+body.hesper-page header.top,body.hesper-page.past header.top,body.ae-inner-page header.top {
+    background:#07152e;border:0;border-bottom:1px solid rgba(176,204,224,.18);
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+    padding:calc(8px + var(--safe-t,0px)) var(--pad) 8px;
+    grid-template-columns:minmax(0,1fr) auto;gap:20px;pointer-events:auto;min-height:68px;
+}
+body.hesper-page header.top .mark{justify-self:start;min-width:0;display:flex;align-items:center;gap:13px;text-decoration:none;}
+body.hesper-page header.top img.ae-brand-logo{width:51px;height:51px;object-fit:contain;flex:none;}
+body.hesper-page header.top .l{display:none;}
+body.hesper-page header.top .r{display:flex;align-items:center;justify-content:flex-end;gap:16px;}
+body.hesper-page header.top .r .cta{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:0 20px;border:1px solid rgba(176,204,224,.48);border-radius:0;background:linear-gradient(90deg,#29b9f1 50%,#07152e 50%);background-size:200% 100%;background-position:100% 0;color:var(--stone);font:500 14px/1 var(--text);text-transform:capitalize;letter-spacing:0;white-space:nowrap;transition:background-position .45s var(--ease),color .25s,border-color .25s;}
+body.hesper-page header.top .r .cta:is(:hover,:focus-visible){background-position:0 0;color:#061c3b;border-color:var(--bronze);}
+body.hesper-page header.top .r .cta svg{width:15px;height:15px;flex:none;}
+body.hesper-page header.top .ae-menu-toggle{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:0;width:44px;height:44px;flex:none;min-height:44px;padding:0;border:0;border-radius:0;background:none;color:var(--stone);cursor:pointer;pointer-events:auto;box-shadow:none;transition:none;}
+body.hesper-page header.top .ae-menu-toggle .ae-menu-label{display:block;width:auto;height:auto;background:none;font:500 12px/1 var(--text);letter-spacing:.1em;text-transform:uppercase;opacity:1;transform:none;}
+body.hesper-page header.top .ae-menu-toggle .ae-menu-glyph{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:6px;width:28px;height:24px;background:none;opacity:1;transform:none;}
+body.hesper-page header.top .ae-menu-toggle[aria-expanded=true] :is(.ae-menu-label,.ae-menu-glyph){opacity:1;transform:none;}
+body.hesper-page header.top .ae-menu-toggle .ae-menu-glyph i{display:block;width:27px;height:1.5px;background:currentColor;transition:transform .35s var(--ease),width .35s var(--ease);transform-origin:center;}
+body.hesper-page header.top .ae-menu-toggle .ae-menu-glyph i:last-child{width:17px;}
+body.hesper-page header.top .ae-menu-toggle:is(:hover,:focus-visible,[aria-expanded=true]){color:var(--stone);background:none;border:0;box-shadow:none;}
+body.hesper-page header.top .ae-menu-toggle:hover .ae-menu-glyph i:last-child{width:27px;}
+body.hesper-page header.top .ae-menu-toggle[aria-expanded=true] .ae-menu-glyph i:first-child{transform:translateY(3.75px) rotate(45deg);}
+body.hesper-page header.top .ae-menu-toggle[aria-expanded=true] .ae-menu-glyph i:last-child{width:27px;transform:translateY(-3.75px) rotate(-45deg);}
+body.hesper-page header.top .ae-mobile-nav{display:flex;flex-direction:column;position:absolute;top:100%;right:var(--pad);width:min(560px,calc(100% - 2 * var(--pad)));max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:28px 36px 30px;background:linear-gradient(145deg,#102c4c 0%,#07152e 68%);border:1px solid rgba(176,204,224,.25);border-top:2px solid var(--bronze);border-radius:0;box-shadow:0 24px 60px #0008;opacity:0;visibility:hidden;transform:translateY(-10px);pointer-events:none;transition:opacity .25s,transform .4s var(--ease),visibility .4s;}
+body.hesper-page header.top .ae-mobile-nav::before{content:'EXPLORE ALLEGRO';font:400 11px/1.4 var(--mono);letter-spacing:.17em;color:var(--bronze);margin:0 0 14px;}
+body.hesper-page header.top.ae-menu-open,body.hesper-page.past.down header.top.ae-menu-open,body.hesper-page header.top:focus-within{transform:none;background:#07152e;}
+body.hesper-page header.top.ae-menu-open .ae-mobile-nav{opacity:1;visibility:visible;transform:none;pointer-events:auto;}
+body.hesper-page header.top .ae-mobile-nav a{display:flex;align-items:center;gap:16px;min-height:70px;padding:12px 0;border-bottom:1px solid rgba(176,204,224,.18);font:500 19px/1.3 var(--text);letter-spacing:0;color:var(--stone);opacity:0;transform:translateY(10px);transition:opacity .3s,transform .45s var(--ease),color .25s;pointer-events:none;text-transform:capitalize;text-decoration:none;}
+body.hesper-page header.top .ae-mobile-nav a:last-child{border-bottom:0;}
+body.hesper-page header.top.ae-menu-open .ae-mobile-nav a{opacity:1;transform:none;pointer-events:auto;}
+body.hesper-page header.top.ae-menu-open .ae-mobile-nav a:nth-child(2){transition-delay:.05s;}
+body.hesper-page header.top.ae-menu-open .ae-mobile-nav a:nth-child(3){transition-delay:.10s;}
+body.hesper-page header.top .ae-mobile-nav a small{font:400 11px var(--mono);letter-spacing:0;color:var(--mute);}
+body.hesper-page header.top .ae-mobile-nav a span{margin-left:auto;color:var(--bronze);transition:transform .25s;flex:none;}
+body.hesper-page header.top .ae-mobile-nav a:is(:hover,:focus-visible){color:var(--bronze);}
+body.hesper-page header.top .ae-mobile-nav a:hover span{transform:translate(3px,-3px);}
+body.hesper-page header.top :is(.mark,.cta,.ae-menu-toggle,.ae-mobile-nav a):focus-visible{outline:2px solid var(--bronze);outline-offset:3px;}
+@media(max-width:640px){body.hesper-page header.top{min-height:62px;padding:calc(8px + var(--safe-t,0px)) var(--pad) 8px;gap:8px;}body.hesper-page header.top img.ae-brand-logo{width:46px;height:46px;}body.hesper-page header.top .r{gap:8px;}body.hesper-page header.top .r .cta{font-size:12px;padding-inline:10px;gap:7px;}body.hesper-page header.top .ae-menu-toggle{padding:0;gap:0;}body.hesper-page header.top .ae-menu-toggle .ae-menu-label{font-size:10px;}body.hesper-page header.top .ae-menu-toggle .ae-menu-glyph{width:24px;}body.hesper-page header.top .ae-menu-toggle .ae-menu-glyph i{width:24px;}body.hesper-page header.top .ae-menu-toggle .ae-menu-glyph i:last-child{width:15px;}body.hesper-page header.top .ae-menu-toggle:is(:hover,[aria-expanded=true]) .ae-menu-glyph i:last-child{width:24px;}body.hesper-page header.top .ae-mobile-nav{padding:22px 22px 20px;}body.hesper-page header.top .ae-mobile-nav a{min-height:70px;gap:14px;}}
+@media(max-width:350px){body.hesper-page header.top .ae-menu-toggle .ae-menu-label{display:none;}body.hesper-page header.top .ae-menu-toggle{min-width:44px;}}
+@media(prefers-reduced-motion:reduce){body.hesper-page header.top,body.hesper-page header.top *,body.hesper-page header.top *::after{transition:none!important;}}
+
+/* Homepage partners: editorial five-cell grid, no repeated logos or marquee. */
+body.hesper-page .ae-home > #oem-partners > .ae-wrap > .ae-heading {margin-inline:auto;text-align:center;}
+body.hesper-page .ae-home > #oem-partners > .ae-wrap > :not(.ae-heading):not(#ae-partners) {margin-inline:auto;text-align:center;}
+body.hesper-page .ae-home #oem-partners #ae-partners.ae-partner-grid {
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;
+    background:var(--seam);border:0;padding:1px;margin:36px 0 0;overflow:visible;
+}
+body.hesper-page #oem-partners .ae-partner-cell {
+    min-width:0;min-height:clamp(150px,16vw,220px);padding:clamp(18px,2.5vw,35px);
+    display:flex;align-items:center;justify-content:center;background:var(--walnut);
+}
+body.hesper-page #oem-partners .ae-partner-label {justify-content:center;text-align:center;color:var(--stone);font:600 clamp(20px,2.05vw,32px)/1.2 var(--text);letter-spacing:-.045em;}
+body.hesper-page #oem-partners .ae-partner-logo img {display:block;width:100%;max-width:145px;height:clamp(90px,9vw,126px);object-fit:contain;}
+body.hesper-page #oem-partners .ae-partner-invite {color:var(--bronze);gap:8px;text-decoration:none;font:600 clamp(28px,3.2vw,50px)/1 var(--text);letter-spacing:-.05em;transition:background .3s,color .3s;}
+body.hesper-page #oem-partners .ae-partner-invite svg {transition:transform .3s;flex:none;}
+body.hesper-page #oem-partners .ae-partner-invite:is(:hover,:focus-visible){background:var(--walnut-2);color:var(--stone);}
+body.hesper-page #oem-partners .ae-partner-invite:is(:hover,:focus-visible) svg{transform:translate(3px,-3px);}
+body.hesper-page #oem-partners .ae-partner-invite:focus-visible{outline:2px solid var(--bronze);outline-offset:-3px;}
+@media(max-width:900px){
+    body.hesper-page .ae-home #oem-partners #ae-partners.ae-partner-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+    body.hesper-page #oem-partners .ae-partner-label:first-child:nth-last-child(5),body.hesper-page #oem-partners .ae-partner-invite:last-child:nth-child(5){grid-column:1/-1;min-height:82px;}
+    body.hesper-page #oem-partners .ae-partner-cell{min-height:150px;}
+}
+@media(max-width:600px){
+    body.hesper-page .ae-home #oem-partners #ae-partners.ae-partner-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px;}
+    body.hesper-page #oem-partners .ae-partner-cell{min-height:132px;padding:16px;}
+    body.hesper-page #oem-partners .ae-partner-label{grid-column:1/-1;min-height:82px;}
+    body.hesper-page #oem-partners .ae-partner-label br{display:none;}
+    body.hesper-page #oem-partners .ae-partner-logo img{height:90px;}
+    body.hesper-page #oem-partners .ae-partner-invite:last-child:nth-child(5){grid-column:auto;min-height:132px;}
+}
+@media(prefers-reduced-motion:reduce){body.hesper-page #oem-partners .ae-partner-invite,body.hesper-page #oem-partners .ae-partner-invite svg{transition:none;}}
+
+/* Global header: left menu, true centred logo, right contact button. */
+body.hesper-page{--ae-header-height:calc(68px + var(--safe-t,0px));--ae-header-admin:0px}
+body.hesper-page.admin-bar{--ae-header-admin:32px}
+@media(max-width:782px){body.hesper-page.admin-bar{--ae-header-admin:46px}}
+body.hesper-page header.top,body.hesper-page.past header.top,body.ae-inner-page header.top{
+ grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);height:var(--ae-header-height);min-height:0;box-sizing:border-box;
+}
+body.hesper-page header.top > .ae-menu-toggle{grid-column:1;grid-row:1;justify-self:start;}
+body.hesper-page header.top > .mark{grid-column:2;grid-row:1;justify-self:center;}
+body.hesper-page header.top > .r{grid-column:3;grid-row:1;justify-self:end;min-width:0;}
+body.hesper-page header.top .ae-mobile-nav{left:var(--pad);right:auto;transform-origin:top left;}
+/* The hero's fixed canvas and UI have their own viewport, below the opaque bar.
+   Keep the original hero scroll runway and frame sequence untouched. */
+body.hesper-page:not(.ae-inner-page) > .film,body.hesper-page:not(.ae-inner-page) > .hero-ui{
+ top:calc(var(--ae-header-height) + var(--ae-header-admin));bottom:0;height:auto;
+}
+@media(max-width:640px){
+ body.hesper-page{--ae-header-height:calc(63px + var(--safe-t,0px))}
+ body.hesper-page header.top{gap:8px}
+ body.hesper-page:not(.ae-inner-page) .hero-ui .hello{top:max(22px,calc(125px - var(--ae-header-height)))}
+ body.hesper-page:not(.ae-inner-page) .hero-ui .beat{top:max(22px,calc(110px - var(--ae-header-height)))}
+}
+@media(max-width:360px){body.hesper-page header.top .r .cta{font-size:11px;padding-inline:6px;gap:4px;}body.hesper-page header.top .r .cta svg{width:12px;height:12px;}}
+
+
+/* Floating glass navigation, with its own reserved hero clearance. */
+body.hesper-page{--ae-header-gap:16px;--ae-header-clearance:calc(var(--ae-header-admin) + var(--ae-header-gap) + var(--ae-header-height) + 10px)}
+body.hesper-page header.top,body.hesper-page.past header.top,body.hesper-page.past.down header.top,body.ae-inner-page header.top,body.hesper-page header.top.ae-menu-open,body.hesper-page header.top:focus-within{
+ position:fixed;top:calc(var(--ae-header-admin) + var(--ae-header-gap));left:0;right:0;margin-inline:auto;width:min(1240px,calc(100% - 2 * clamp(20px,5vw,72px)));height:var(--ae-header-height);padding:8px clamp(14px,1.6vw,25px);border:1px solid rgba(176,204,224,.30);border-radius:999px;background:rgba(5,14,28,.44);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 32px #0002;transform:none;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(8px,2vw,24px);isolation:isolate;
+}
+body.hesper-page header.top > .mark{grid-column:1;grid-row:1;justify-self:start;gap:10px;min-height:0;max-width:100%}
+body.hesper-page header.top img.ae-brand-logo{width:44px;height:44px;flex:none}
+body.hesper-page header.top .ae-header-wordmark{font:500 21px/1 var(--display);letter-spacing:.055em;color:var(--stone);white-space:nowrap}
+body.hesper-page header.top .ae-header-wordmark span{color:var(--bronze)}
+body.hesper-page header.top > .ae-desktop-nav{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;gap:clamp(18px,2.6vw,44px);font:600 13px/1.4 var(--text);letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
+body.hesper-page header.top > .ae-desktop-nav a{position:relative;min-height:40px;display:flex;align-items:center;transition:color .25s;opacity:1;color:var(--stone)}
+body.hesper-page header.top > .ae-desktop-nav a:hover{color:var(--bronze)}
+body.hesper-page header.top > .ae-desktop-nav a:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+body.hesper-page header.top > .r{grid-column:3;grid-row:1;justify-self:end}
+body.hesper-page header.top .r .cta{border-radius:999px;background:linear-gradient(90deg,var(--stone) 50%,var(--bronze) 50%);background-size:200% 100%;background-position:100% 0;color:var(--bronze-deep);border:1px solid transparent;font:600 13px/1 var(--text);letter-spacing:.06em;text-transform:uppercase;padding:0 21px;min-height:42px;}
+body.hesper-page header.top .r .cta:is(:hover,:focus-visible){background-position:0 0;color:var(--bronze-deep)}
+body.hesper-page header.top > .ae-menu-toggle,body.hesper-page header.top > .ae-mobile-nav{display:none}
+/* Full-bleed hero under the glass; the film itself owns the top content inset.
+   The canvas renderer respects the inset without changing frame timing. */
+body.hesper-page:not(.ae-inner-page) > .film{top:0;bottom:0;height:auto;padding-top:var(--ae-header-clearance);box-sizing:border-box;}
+body.hesper-page:not(.ae-inner-page) > .hero-ui{top:var(--ae-header-clearance);bottom:0;height:auto;}
+/* Reserve the header space inside the existing hero runway; no frame timing change. */
+body.hesper-page:not(.ae-inner-page) > #track{padding-top:var(--ae-header-clearance);box-sizing:border-box;}
+@media(max-width:1050px){body.hesper-page header.top .ae-header-wordmark{display:none}body.hesper-page header.top > .ae-desktop-nav{font-size:12px;gap:clamp(14px,2vw,24px)}}
+@media(max-width:767px){
+ body.hesper-page{--ae-header-gap:10px;--ae-header-height:calc(60px + var(--safe-t,0px))}
+ body.hesper-page header.top,body.hesper-page.past header.top,body.hesper-page.past.down header.top,body.ae-inner-page header.top,body.hesper-page header.top.ae-menu-open,body.hesper-page header.top:focus-within{padding:6px 12px;gap:6px}
+ body.hesper-page header.top > .ae-menu-toggle{display:inline-flex;grid-column:1;grid-row:1;justify-self:start}
+ body.hesper-page header.top > .mark{grid-column:2;justify-self:center}
+ body.hesper-page header.top img.ae-brand-logo{width:43px;height:43px}
+ body.hesper-page header.top > .ae-desktop-nav{display:none}
+ body.hesper-page header.top .r .cta{font-size:10px;padding:0 10px;min-height:36px;gap:5px;letter-spacing:0}
+ body.hesper-page header.top .r .cta svg{width:12px;height:12px}
+ body.hesper-page header.top > .ae-mobile-nav{display:flex;top:calc(100% + 10px);left:0;right:auto;width:min(420px,100%);border-radius:18px;max-height:calc(100dvh - var(--ae-header-clearance) - 20px);padding:20px 24px;}
+ body.hesper-page header.top .ae-menu-toggle{background:none;border:0;box-shadow:none}
+ body.hesper-page:not(.ae-inner-page) .hero-ui .hello{top:max(22px,calc(125px - var(--ae-header-clearance)))}
+ body.hesper-page:not(.ae-inner-page) .hero-ui .beat{top:max(22px,calc(110px - var(--ae-header-clearance)))}
+}
+
+/* Keep the rounded CTA gradient inside the full border box. No repeated light edge. */
+body.hesper-page header.top .r .cta{background-origin:border-box;background-clip:border-box;background-repeat:no-repeat;}

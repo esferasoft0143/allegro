@@ -2,7 +2,7 @@
 
 Options -Indexes
 DirectoryIndex index.html index.php
-ErrorDocument 404 /404.html
+ErrorDocument 404 /page-not-found/index.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
