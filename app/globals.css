@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/* Allegro brand tokens, carried over from the current theme */
+@theme {
+  --color-navy: #07152e;
+  --color-navy-2: #0b2445;
+  --color-seam: #234e73;
+  --color-stone: #f3fbff;
+  --color-mute: #b0cce0;
+  --color-accent: #29b9f1;
+  --color-accent-deep: #061c3b;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--color-navy);
+  color: var(--color-stone);
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
