@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   poweredByHeader: false,
+  // One value per build (shared by server and client) used to cache-bust /css and /js URLs.
+  env: { ASSET_VERSION: Date.now().toString(36) },
 };
 
 export default nextConfig;

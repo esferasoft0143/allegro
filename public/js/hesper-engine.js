@@ -7,6 +7,10 @@ var conn = navigator.connection || {};
 /* Self-hosted frames: 1920px set for desktops, 1280px set for phones/tablets and data-saver. */
 var SMALL = conn.saveData || (matchMedia('(pointer: coarse)').matches && Math.max(screen.width, screen.height) <= 1366);
 var DIR = SMALL ? '/frames/m/' : '/frames/d/';
+/* Every loaded frame stays decoded in memory (~3.7 MB each at 1280px). Holding all 299 on a phone or
+   tablet exhausts the tab's memory and the browser silently reloads the page. Touch devices therefore
+   keep every 2nd (tablets) or 3rd (phones) frame and cross-fade between them, which looks the same. */
+var STEP = SMALL ? (Math.min(screen.width, screen.height) < 600 ? 3 : 2) : 1;
 document.documentElement.style.setProperty('--runway', RUNWAY);
 var $ = function(s, r){ return (r || document).querySelector(s); };
 var $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
@@ -30,12 +34,12 @@ var frames = new Array(FRAMES), queue = [], active = 0, loaded = 0, dirty = true
 var requestedFrame = 0, paintedFrame = -1;
 var frameConnections = matchMedia('(pointer: coarse)').matches ? 4 : 6;
 function prioritizeFrame(pos){
-  var target = Math.round(pos);
+  var target = Math.min(FRAMES - 1, Math.round(pos / STEP) * STEP);
   if (target === requestedFrame) return;
   var direction = target > requestedFrame ? 1 : -1;
   requestedFrame = target;
   if (!queue.length) return;
-  var wanted = [target, target + direction, target - direction, target + 2 * direction];
+  var wanted = [target, target + direction * STEP, target - direction * STEP, target + 2 * direction * STEP];
   for (var j = wanted.length - 1; j >= 0; j--){
     var index = queue.findIndex(function(job){ return job.i === wanted[j]; });
     if (index > 0) queue.unshift(queue.splice(index, 1)[0]);
@@ -60,11 +64,11 @@ function pump(){
 }
 /* coarse to fine: every 8th frame first so the whole film is scrubbable almost at once, then the gaps fill in */
 var seen = {};
-[8, 4, 2, 1].forEach(function(st){ for (var i = 0; i < FRAMES; i += st) if (!seen[i]){ seen[i] = 1; queue.push({i:i, tries:0}); } });
+[8, 4, 2, 1].forEach(function(st){ for (var i = 0; i < FRAMES; i += st * STEP) if (!seen[i]){ seen[i] = 1; queue.push({i:i, tries:0}); } });
 if (!seen[FRAMES - 1]) queue.splice(Math.ceil(FRAMES / 8), 0, {i:FRAMES - 1, tries:0});
 pump();
 
-var loadbar = $('#loadbar'), loadnum = $('#loadnum'), born = performance.now(), opened = false, NEED = Math.ceil(FRAMES / 8) + 1;
+var loadbar = $('#loadbar'), loadnum = $('#loadnum'), born = performance.now(), opened = false, NEED = Math.ceil(FRAMES / (8 * STEP)) + 1;
 function progress(){
   var p = Math.min(1, loaded / NEED);
   if (loadbar) loadbar.style.transform = 'scaleX(' + p + ')';
@@ -94,7 +98,7 @@ function focusAt(f){
   return FOCUS[FOCUS.length - 1][1];
 }
 function size(){
-  var dpr = Math.min(window.devicePixelRatio || 1, 3), r = film.getBoundingClientRect();
+  var dpr = Math.min(window.devicePixelRatio || 1, 2), r = film.getBoundingClientRect();
   var w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
   var inset = Math.min(Math.max(0, h - 1), Math.round((parseFloat(getComputedStyle(film).paddingTop) || 0) * dpr));
   if (w !== cw || h !== ch || inset !== heroInset){ cw = canvas.width = w; ch = canvas.height = h; heroInset = inset; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; dirty = true; }
@@ -113,7 +117,7 @@ function paint(pos, zoom){
   prioritizeFrame(pos);
   var key = pos.toFixed(2) + '|' + cw + '|' + zoom.toFixed(3);
   if (!dirty && key === lastKey) return;
-  var a = Math.floor(pos), frac = pos - a, b = Math.min(FRAMES - 1, a + 1), ia = nearest(a);
+  var a = Math.floor(pos / STEP) * STEP, b = Math.min(FRAMES - 1, a + STEP), frac = b > a ? (pos - a) / (b - a) : 0, ia = nearest(a);
   if (ia < 0) return;
   lastKey = key; dirty = false; paintedFrame = ia;
   var fx = focusAt(pos * (BASE - 1) / Math.max(1, FRAMES - 1));

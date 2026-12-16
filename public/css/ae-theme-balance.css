@@ -161,7 +161,7 @@ body.hesper-page header.top > .r{grid-column:3;grid-row:1;justify-self:end;min-w
 body.hesper-page header.top .ae-mobile-nav{left:var(--pad);right:auto;transform-origin:top left;}
 /* The hero's fixed canvas and UI have their own viewport, below the opaque bar.
    Keep the original hero scroll runway and frame sequence untouched. */
-body.hesper-page:not(.ae-inner-page) > .film,body.hesper-page:not(.ae-inner-page) > .hero-ui{
+body.hesper-page:not(.ae-inner-page) .film,body.hesper-page:not(.ae-inner-page) .hero-ui{
  top:calc(var(--ae-header-height) + var(--ae-header-admin));bottom:0;height:auto;
 }
 @media(max-width:640px){
@@ -192,10 +192,10 @@ body.hesper-page header.top .r .cta:is(:hover,:focus-visible){background-positio
 body.hesper-page header.top > .ae-menu-toggle,body.hesper-page header.top > .ae-mobile-nav{display:none}
 /* Full-bleed hero under the glass; the film itself owns the top content inset.
    The canvas renderer respects the inset without changing frame timing. */
-body.hesper-page:not(.ae-inner-page) > .film{top:0;bottom:0;height:auto;padding-top:var(--ae-header-clearance);box-sizing:border-box;}
-body.hesper-page:not(.ae-inner-page) > .hero-ui{top:var(--ae-header-clearance);bottom:0;height:auto;}
+body.hesper-page:not(.ae-inner-page) .film{top:0;bottom:0;height:auto;padding-top:var(--ae-header-clearance);box-sizing:border-box;}
+body.hesper-page:not(.ae-inner-page) .hero-ui{top:var(--ae-header-clearance);bottom:0;height:auto;}
 /* Reserve the header space inside the existing hero runway; no frame timing change. */
-body.hesper-page:not(.ae-inner-page) > #track{padding-top:var(--ae-header-clearance);box-sizing:border-box;}
+body.hesper-page:not(.ae-inner-page) #track{padding-top:var(--ae-header-clearance);box-sizing:border-box;}
 @media(max-width:1050px){body.hesper-page header.top .ae-header-wordmark{display:none}body.hesper-page header.top > .ae-desktop-nav{font-size:12px;gap:clamp(14px,2vw,24px)}}
 @media(max-width:767px){
  body.hesper-page{--ae-header-gap:10px;--ae-header-height:calc(60px + var(--safe-t,0px))}

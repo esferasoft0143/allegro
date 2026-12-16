@@ -18,6 +18,8 @@ export const site = {
     postalCode: "160017",
     country: "IN",
   },
+  // Display order for postal addresses on the page (title case, PIN code after the city).
+  addressLines: ["4th Floor, SCO 32-34", "Idea Coworking, Sector 17 C", "Chandigarh 160017"],
   hours: "Monday – Friday · 10 AM – 6 PM",
   locale: "en_IN",
 } as const;

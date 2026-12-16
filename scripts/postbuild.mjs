@@ -30,7 +30,7 @@ for (const file of walk(OUT)) {
     .replace(/<script id="_R_">[\s\S]*?<\/script>/g, "")
     .replace(/<div hidden=""><!--\$--><!--\/\$--><\/div>/g, "")
     // React's automatic stylesheet preloads (the stylesheets themselves follow immediately)
-    .replace(/<link rel="preload" href="[^"]+\.css" as="style"\/>/g, "")
+    .replace(/<link rel="preload" href="[^"]+\.css(?:\?[^"]*)?" as="style"\/>/g, "")
     // Next's hidden template/announcer markup
     .replace(/<next-route-announcer[\s\S]*?<\/next-route-announcer>/g, "")
     // unwrap raw-html wrappers

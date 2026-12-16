@@ -17,13 +17,17 @@ export function JsonLd({ data }: { data: object | object[] }) {
   );
 }
 
+// /css and /js are served with a one-year immutable cache (public/.htaccess) but their names never
+// change, so each build stamps them with its own version to make browsers fetch the new files.
+const ASSET_VERSION = process.env.ASSET_VERSION;
+
 export function Stylesheets({ files }: { files: string[] }) {
   return (
     <>
       <link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="" />
       <link rel="preload" href="/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="" />
       {["fonts", ...files, "site"].map((f) => (
-        <link key={f} rel="stylesheet" href={`/css/${f}.css`} />
+        <link key={f} rel="stylesheet" href={`/css/${f}.css?v=${ASSET_VERSION}`} />
       ))}
     </>
   );
@@ -33,7 +37,7 @@ export function Scripts({ files }: { files: string[] }) {
   return (
     <>
       {files.map((f) => (
-        <script key={f} src={`/js/${f}.js`} defer />
+        <script key={f} src={`/js/${f}.js?v=${ASSET_VERSION}`} defer />
       ))}
     </>
   );

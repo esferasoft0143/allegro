@@ -107,11 +107,11 @@
  const section=document.getElementById('oem-partners');if(!section)return;
  const get=q=>Array.from(section.querySelectorAll(q));
  const logos=get('.oem-brand'),names=get('.oem-controls button'),lines=get('.oem-spoke'),dots=get('.oem-traveller'),sky=get('.oem-sky')[0];
- const stage=section.querySelector('.oem-stage'),wrap=section.querySelector('.oem-wrap'),controls=section.querySelector('.oem-controls');
- if(!logos.length||!sky||!stage||!wrap||!controls)return;
+ const space=section.querySelector('.oem-space'),stage=section.querySelector('.oem-stage'),wrap=section.querySelector('.oem-wrap'),controls=section.querySelector('.oem-controls');
+ if(!logos.length||!sky||!space||!stage||!wrap||!controls)return;
  const count=logos.length,last=Math.max(1,count-1);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),large=matchMedia('(min-width:951px) and (min-height:760px)');
- let current=0,pinned=false,move=null,raf=0,layoutFrame=0;
+ let current=0,lastAuto=-1,pinned=false,move=null,raf=0,layoutFrame=0;
  const clamp=x=>Math.min(1,Math.max(0,x));
  // Original reference trajectory, scale, ring angle, spoke and traveller geometry.
  function place(value){
@@ -135,7 +135,19 @@
    return {top,travel,rect:section.getBoundingClientRect()};
  }
  function follow(){
-   raf=0;if(!pinned)return;
+   raf=0;
+   if(!pinned){
+     // Smaller desktops, tablets and phones cannot pin the scene, so turn the orbit as it scrolls
+     // through the viewport instead (same dwell and easing as the pinned version).
+     if(reduced.matches)return;
+     const r=space.getBoundingClientRect(),vh=innerHeight||1;
+     // Full turn while the orbit's top travels from 90% to 10% of the viewport height.
+     const t=(count-1)*clamp((vh*.9-r.top)/(vh*.8)),k=Math.floor(t),u=clamp((t-k-.12)/.76);
+     const value=k+u*u*(3-2*u);
+     // Only follow the scroll when it actually moved the orbit, so a tapped logo keeps its selection.
+     if(Math.abs(value-lastAuto)>1e-4){lastAuto=value;move?.kill();place(value);}
+     return;
+   }
    const {top,travel,rect}=metrics();
    // Same reference dwell (12%), rotation window (76%), and smoothstep easing.
    const t=(count-1)*clamp((top-rect.top)/travel),k=Math.floor(t),u=clamp((t-k-.12)/.76);
@@ -169,7 +181,7 @@
    }else pinned=false;
    section.classList.toggle('oem-scroll',pinned);
    if(!pinned)section.style.removeProperty('--oem-orbit-limit');
-   if(pinned){move?.kill();follow();}else if(wasPinned){place(Math.round(current));}
+   if(pinned){move?.kill();follow();}else{if(wasPinned)place(Math.round(current));lastAuto=-1;follow();}
    if(wasPinned!==pinned)window.ScrollTrigger?.refresh();
  }
  function scheduleSetup(){if(!layoutFrame)layoutFrame=requestAnimationFrame(setup);}

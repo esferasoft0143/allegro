@@ -165,7 +165,6 @@ __HEADER__
 </div>
 <div aria-hidden="true" class="chapters">${chapterHtml}</div>
 </section>
-<div class="gate" id="launch-gate"><button id="launch">Explore with sound</button><button id="silent">Explore silently</button></div>
 <main class="ae-home">
 <section id="story" class="ae-section"><div class="ae-wrap"><div class="ae-about">
 <div class="ae-story-text">
@@ -218,7 +217,7 @@ __HEADER__
 <div class="ae-contact ae-contact-details">
 <div class="ae-contact-row"><span>Phone</span><a href="tel:${site.phone.replace(/[^0-9+]/g, "")}">${site.phone}</a></div>
 <div class="ae-contact-row"><span>Email</span><a href="mailto:${site.email}">${site.email}</a></div>
-<div class="ae-contact-row"><span>Office</span><address>${site.name}, 4th FLOOR, SCO 32-34, Idea Coworking, SECTOR 17 C, Chandigarh, 160017</address></div>
+<div class="ae-contact-row"><span>Office</span><address>${site.name}, ${site.addressLines.join(", ")}</address></div>
 <div class="ae-contact-row"><span>Hours</span><p>${site.hours}</p></div>
 </div></div></div></section>
 </main>
