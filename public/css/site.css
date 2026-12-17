@@ -9,9 +9,9 @@
  body.hesper-page:not(.ae-inner-page) .hero-ui .beat{width:min(60vw,560px);max-width:none}
  body.hesper-page:not(.ae-inner-page) .hero-ui .beat h2{font-size:clamp(46px,6.2vw,66px);line-height:1.05}
 }
-/* Tablets only (768–1024px): centre the "right" banner headings (02 / Products, 05 / Quality) over the rocket. */
+/* Tablets only (768–1024px): left-align the "right" banner headings (02 / Products, 05 / Quality) like the others. */
 @media (min-width:768px) and (max-width:1024px){
- body.hesper-page:not(.ae-inner-page) .hero-ui .beat.right{left:0;right:0;margin-inline:auto;text-align:center;transform:translateY(calc((1 - var(--o,0))*24px))}
+ body.hesper-page:not(.ae-inner-page) .hero-ui .beat.right{left:var(--pad);right:auto;margin-inline:0;text-align:left;transform:translateY(calc((1 - var(--o,0))*24px))}
 }
 /* Tablets only (768–1024px): scroll scenes are off there (see ae-section-motion.js / ae-reference-sections.js),
    so keep each section at its content height with a compact, even 48px top and bottom. */
