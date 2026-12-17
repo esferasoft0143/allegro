@@ -1,0 +1,44 @@
+
+/* Homepage-only final refinements. */
+.ae-home-arrow{display:inline-block;vertical-align:middle;flex-shrink:0;width:18px;height:18px}
+header.top .cta{gap:7px}
+header.top .ae-mobile-nav .ae-home-arrow{display:block}
+.ae-home .ae-button{align-items:center;gap:8px}
+.ae-home .ae-controls .ae-home-arrow{width:22px;height:22px}
+.ae-home #why-allegro .ae-strength-title{font-size:clamp(23px,2.1vw,30px);line-height:1.2;margin-bottom:24px}
+.ae-home #why-allegro .ae-card h3,.ae-home #engineering-support .ae-engineering-list h3{font-size:clamp(18px,1.6vw,22px);line-height:1.3}
+.ae-home #oem-partners .ae-heading,.ae-home #oem-partners .ae-wrap>p{margin-inline:auto;text-align:center}
+@media(min-width:901px){
+ .ae-home #capabilities>.ae-wrap,.ae-home #experience>.ae-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:28px;align-items:center}
+ .ae-home #capabilities>.ae-wrap>*,.ae-home #experience>.ae-wrap>*{grid-column:1/-1;min-width:0}
+ .ae-home #capabilities>.ae-wrap>.ae-heading,.ae-home #experience>.ae-wrap>.ae-heading{grid-column:1;grid-row:1}
+ .ae-home #capabilities>.ae-wrap>.ae-page-action,.ae-home #experience>.ae-wrap>.ae-page-action{grid-column:2;grid-row:1;justify-content:flex-end;margin-top:30px;white-space:nowrap}
+}
+
+/* Homepage section rhythm and carousel controls only. */
+.ae-home > .ae-section {padding-block:60px}
+.ae-home > .ae-section .ae-heading {margin-bottom:24px}
+.ae-home #oem-partners > .ae-wrap > .ae-heading {margin-inline:auto;text-align:center;margin-bottom:16px}
+.ae-home #book .ae-heading {margin-bottom:0}
+.ae-home > .ae-section > .ae-wrap > .ae-heading .ae-kicker {margin-bottom:6px}
+.ae-home #oem-partners > .ae-wrap > .ae-heading h2 {text-wrap:wrap}
+.ae-home > .ae-section > .ae-wrap > .ae-heading + p {margin-top:0;margin-bottom:30px}
+.ae-home #story .ae-heading {margin-bottom:30px}
+.ae-home #experience .ae-slider-shell {position:relative;min-width:0;width:100%;padding-inline:56px}
+.ae-home #experience .ae-controls {position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;margin:0;pointer-events:none;z-index:2}
+.ae-home #experience .ae-controls button {pointer-events:auto;flex:none}
+.ae-home #experience .ae-track {overscroll-behavior-y:auto;touch-action:auto}
+@media(min-width:901px){
+ .ae-home #capabilities>.ae-wrap>.ae-page-action,.ae-home #experience>.ae-wrap>.ae-page-action {align-self:center;margin-top:0;margin-bottom:24px}
+}
+@media(max-width:900px){
+ .ae-home #experience .ae-slider-shell {padding-inline:48px}
+ .ae-home #experience .ae-controls button {width:40px;height:40px;min-width:40px;min-height:40px;max-width:40px;max-height:40px;box-sizing:border-box;padding:0;aspect-ratio:1/1}
+}
+@media(max-width:600px){
+ .ae-home #oem-partners > .ae-wrap > .ae-heading h2 {font-size:clamp(32px,8vw,42px)}
+ .ae-home #experience .ae-slider-shell {padding-inline:36px}
+ .ae-home #experience .ae-controls button {width:32px;height:32px;min-width:32px;min-height:32px;max-width:32px;max-height:32px;box-sizing:border-box;padding:0;aspect-ratio:1/1}
+ .ae-home #experience .ae-controls .ae-home-arrow {width:18px;height:18px}
+}
+ .ae-home #capabilities .ae-heading h2 + p {margin-top:16px;margin-bottom:0}

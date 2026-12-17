@@ -1,0 +1,23 @@
+/* Contact page only. Shared banner, typography and button styles are inherited. */
+.ae-contact-page .ae-contact-hero .ae-hero-photo{object-position:center 43%}
+.ae-inner-page .ae-contact-page #book .ae-contact-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(32px,6vw,88px);align-items:stretch}
+.ae-contact-page .ae-contact-copy{min-width:0;padding-block:12px}
+.ae-inner-page .ae-contact-page #book .ae-heading{margin-bottom:30px}
+.ae-contact-page .ae-contact-methods{border-top:1px solid var(--seam)}
+.ae-contact-page .ae-contact-method{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--seam);color:var(--stone);text-decoration:none;transition:color .2s}
+.ae-contact-page .ae-contact-method:hover{color:var(--bronze)}
+.ae-contact-page .ae-contact-method>svg{width:26px;height:26px;color:var(--bronze)}
+.ae-contact-page .ae-contact-method .ae-contact-arrow{width:18px;height:18px}
+.ae-contact-page .ae-contact-method small{display:block;font-size:12px;color:var(--mute);margin-bottom:5px}
+.ae-contact-page .ae-contact-method strong{font-size:clamp(16px,1.6vw,21px);font-weight:500;overflow-wrap:anywhere}
+.ae-contact-page .ae-contact-location{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;padding:clamp(28px,4vw,52px);border:1px solid var(--seam);border-radius:12px;background:radial-gradient(ellipse at 100% 0%,#173c58 0%,var(--walnut-2) 65%)}
+.ae-contact-page .ae-contact-location:before{content:'';position:absolute;z-index:-1;right:-100px;top:-100px;width:350px;height:350px;border:1px solid var(--seam);border-radius:50%;box-shadow:0 0 0 35px rgba(80,160,200,.045),0 0 0 70px rgba(80,160,200,.035);pointer-events:none}
+.ae-contact-page .ae-contact-location-top{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.ae-contact-page .ae-contact-location-top svg{width:30px;height:30px;color:var(--bronze)}
+.ae-contact-page .ae-contact-location-top .ae-kicker{margin:0}
+.ae-contact-page .ae-contact-location h3{font-size:clamp(36px,4vw,52px);margin-bottom:20px}
+.ae-contact-page .ae-contact-location address{font-style:normal;color:var(--mute);font-size:16px;line-height:1.85;margin-bottom:32px;overflow-wrap:anywhere}
+.ae-contact-page .ae-contact-location address strong{color:var(--stone);font-weight:600}
+.ae-contact-page .ae-contact-location .ae-button{margin-top:auto}
+@media(max-width:900px){.ae-inner-page .ae-contact-page #book .ae-contact-layout{grid-template-columns:1fr;gap:32px}.ae-contact-page .ae-contact-copy{padding:0}}
+@media(max-width:600px){.ae-contact-page .ae-contact-method{grid-template-columns:28px minmax(0,1fr) 18px;gap:12px}.ae-contact-page .ae-contact-location{padding:26px}.ae-contact-page .ae-contact-location address{font-size:16px}}

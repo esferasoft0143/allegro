@@ -1,0 +1,22 @@
+/* Styles for elements added in the Next.js build: product category pages, breadcrumbs, FAQ, card links */
+.ae-breadcrumbs ol{display:flex;flex-wrap:wrap;gap:6px 10px;list-style:none;margin:0 0 18px;padding:0;font:11px/1.4 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.ae-breadcrumbs li+li::before{content:"/";margin-right:10px;opacity:.5}
+.ae-breadcrumbs a{color:inherit;text-decoration:none}
+.ae-breadcrumbs a:hover{color:var(--bronze)}
+.ae-breadcrumbs [aria-current]{color:var(--stone)}
+.ae-home .ae-product{position:relative}
+.ae-home .ae-card-link{position:absolute;inset:0;z-index:2;border-radius:inherit}
+.ae-home .ae-product h3 a{color:inherit;text-decoration:none}
+.ae-home .ae-product:hover h3 a{color:var(--bronze)}
+.ae-product-page #overview .ae-heading{margin-bottom:20px}
+.ae-product-page #overview p{color:var(--mute);max-width:62ch;margin:0 0 16px}
+.ae-product-page #overview .ae-button{margin-top:12px}
+.ae-faq-list{display:grid;gap:12px;max-width:900px}
+.ae-faq-list details{border:1px solid var(--seam);border-radius:8px;background:rgba(11,36,69,.45);padding:0 22px}
+.ae-faq-list summary{cursor:pointer;list-style:none;padding:20px 32px 20px 0;position:relative;font-weight:600;font-size:17px;color:var(--stone)}
+.ae-faq-list summary::-webkit-details-marker{display:none}
+.ae-faq-list summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font:400 24px/1 'DM Mono',monospace;color:var(--bronze);transition:transform .3s}
+.ae-faq-list details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.ae-faq-list details p{margin:0 0 20px;color:var(--mute);max-width:70ch}
+.ae-404-links{display:flex;flex-wrap:wrap;gap:12px}
+@media (min-width:901px){.ae-applications .ae-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}

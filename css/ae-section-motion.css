@@ -1,0 +1,243 @@
+/* Homepage-only motion and editorial spacing. */
+body.hesper-page .ae-home > .ae-section .ae-heading.ae-enter{animation:none}
+.ae-motion-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
+.ae-motion-word{display:inline-block}
+body.hesper-page .ae-home > .ae-section{padding-block:clamp(60px,8vw,110px)}
+body.hesper-page .ae-home #story .ae-about{gap:clamp(28px,6vw,90px)}
+body.hesper-page .ae-home #capabilities .ae-grid{gap:clamp(18px,2vw,30px)}
+body.hesper-page .ae-home #capabilities .ae-domain{padding:0;overflow:hidden}
+body.hesper-page .ae-home #capabilities .ae-domain img{width:100%;margin:0;border-radius:0}
+body.hesper-page .ae-home #capabilities .ae-domain h3{padding:24px;margin:0}
+body.hesper-page .ae-home #experience .ae-motion-runway{grid-column:1/-1;min-width:0;width:100%;align-self:start}
+body.hesper-page .ae-home #experience .ae-motion-pinned .ae-portfolio-pin-group{position:sticky;top:var(--ae-pin-top)}
+body.hesper-page .ae-home #experience .ae-motion-pinned .ae-track{scroll-snap-type:none;scroll-behavior:auto;overflow-x:hidden}
+@media(min-width:901px){body.hesper-page .ae-home #experience .ae-motion-runway .ae-product{flex-basis:calc((100% - 40px)/3)}}
+.ae-motion-progress{display:none}
+.ae-motion-pinned .ae-motion-progress{display:block;height:2px;background:var(--seam);margin-top:18px;position:relative}
+.ae-motion-progress:after{content:'';position:absolute;inset:0;background:var(--bronze);transform:scaleX(var(--ae-progress,0));transform-origin:left}
+@media(max-width:900px){body.hesper-page .ae-home > .ae-section{padding-block:60px}}
+@media(prefers-reduced-motion:reduce){.ae-motion-word{transform:none!important;translate:none!important;opacity:1!important}}
+
+/* Scoped V3 adjustments: no hero or inner-page overrides. */
+body.hesper-page .ae-home #experience .ae-slider-shell{padding-inline:0}
+body.hesper-page .ae-home #experience .ae-controls{display:none}
+body.hesper-page .ae-home #experience .ae-motion-runway{width:100%;max-width:100%;margin-inline:0}
+.ae-motion-letter{display:inline}
+body.hesper-page .ae-home #story,body.hesper-page .ae-home #why-allegro,body.hesper-page .ae-home #engineering-support{overflow-x:clip}
+body.hesper-page .ae-home .ae-button,body.hesper-page .ae-home #story .ae-link{border-radius:0;display:inline-flex;align-items:center;gap:8px;padding:14px 24px;background:linear-gradient(90deg,var(--stone) 50%,var(--bronze) 50%);background-size:200% 100%;background-position:100% 0;color:var(--bronze-deep);transition:background-position .45s cubic-bezier(.22,1,.36,1),color .25s;text-decoration:none}
+body.hesper-page .ae-home .ae-button:hover,body.hesper-page .ae-home #story .ae-link:hover,body.hesper-page .ae-home .ae-button:focus-visible,body.hesper-page .ae-home #story .ae-link:focus-visible{background-position:0 0;transform:none}
+body.hesper-page .ae-home .ae-button svg,body.hesper-page .ae-home #story .ae-link svg{transition:transform .35s ease}
+body.hesper-page .ae-home .ae-button:hover svg,body.hesper-page .ae-home #story .ae-link:hover svg{transform:translateX(4px)}
+@media(max-width:900px){body.hesper-page .ae-home #experience .ae-motion-runway .ae-product{flex-basis:calc((100% - 20px)/2)}}
+@media(max-width:600px){body.hesper-page .ae-home #experience .ae-motion-runway .ae-product{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.ae-motion-letter{opacity:1!important}body.hesper-page .ae-home .ae-button,body.hesper-page .ae-home #story .ae-link{transition:none}}
+
+/* Portfolio enters from outside the right edge, inside the original container. */
+body.hesper-page .ae-home #experience .ae-track{scrollbar-width:none;padding-bottom:0}
+body.hesper-page .ae-home #experience .ae-track::-webkit-scrollbar{display:none}
+body.hesper-page .ae-home #experience .ae-track.ae-portfolio-entry::before{content:'';flex:0 0 calc(100% - 20px);pointer-events:none}
+body.hesper-page .ae-home #experience .ae-motion-progress{display:none!important}
+
+/* Keep the portfolio heading and CTA with the pinned slider. */
+body.hesper-page .ae-home #experience .ae-portfolio-pin-group{min-width:0;width:100%}
+@media(min-width:901px){body.hesper-page .ae-home #experience .ae-portfolio-pin-group{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:28px;align-items:center}body.hesper-page .ae-home #experience .ae-portfolio-pin-group>.ae-heading{grid-column:1;grid-row:1}body.hesper-page .ae-home #experience .ae-portfolio-pin-group>.ae-page-action{grid-column:2;grid-row:1;justify-content:flex-end;margin-top:30px;white-space:nowrap}body.hesper-page .ae-home #experience .ae-portfolio-pin-group>.ae-slider-shell{grid-column:1/-1;grid-row:2}}
+
+/* Coordinated editorial text reveal; preserve text wrapping and layout. */
+body.hesper-page .ae-home .ae-motion-mask{vertical-align:baseline;overflow:clip;padding-bottom:.15em;margin-bottom:-.15em}
+body.hesper-page .ae-home .ae-motion-word{display:inline-block;will-change:translate,opacity}
+
+/* Keep typed words together without changing heading dimensions. */
+body.hesper-page .ae-home .ae-typing-word{display:inline-block;white-space:nowrap;max-width:100%}
+body.hesper-page .ae-home .ae-motion-letter{display:inline}
+
+/* Homepage About Us only — orbit artwork and continuous navy edges. */
+body.hesper-page .ae-home > #story.ae-section {
+ position:relative; isolation:isolate; overflow:hidden;
+ background:linear-gradient(180deg,var(--walnut) 0%,rgba(7,21,46,.48) 25%,rgba(7,21,46,.65) 68%,var(--walnut) 100%),url('../images/about-earth.webp') center center/cover no-repeat;
+ border-top-color:transparent;
+}
+body.hesper-page .ae-home #story .ae-heading,body.hesper-page .ae-home #story .ae-about > div {position:relative;z-index:2}
+body.hesper-page .ae-home #story .ae-story-satellite {position:relative;z-index:1;background:none;border:0;border-radius:0;overflow:visible;aspect-ratio:16/10;transform:translateX(var(--story-x,0px)) rotate(var(--story-rotate,0deg)) scale(var(--story-scale,1));transform-origin:center;pointer-events:none}
+body.hesper-page .ae-home #story .ae-story-satellite img {object-fit:contain;width:100%;height:100%;filter:drop-shadow(0 14px 24px rgba(0,0,0,.3));transform:none;transition:none}
+@media(min-width:901px){body.hesper-page .ae-home #story .ae-about{min-height:clamp(320px,34vw,490px)}}
+@media(max-width:900px){body.hesper-page .ae-home #story .ae-about{grid-template-columns:1fr;gap:24px}body.hesper-page .ae-home #story .ae-story-satellite{grid-row:1;width:min(100%,620px);margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){body.hesper-page .ae-home #story .ae-story-satellite{transform:none}}
+
+/* About-only scene: cumulative text stages, shared container, moving Earth. */
+body.hesper-page .ae-home > #story.ae-story-timeline{overflow:clip;padding:clamp(64px,8vw,116px) clamp(20px,5vw,72px);min-height:0;background:var(--walnut)}
+body.hesper-page .ae-home > #story.ae-story-pinned{padding:0;height:calc(var(--story-fold,100svh) + var(--story-travel,0px));overflow:visible;border:0}
+body.hesper-page .ae-home #story.ae-story-pinned > .ae-wrap{position:sticky;top:var(--story-top,0px);height:var(--story-fold,100svh);max-width:none;width:100%;display:grid;place-items:center;isolation:isolate;overflow:clip;padding:clamp(20px,3vh,36px) max(clamp(20px,5vw,72px),calc((100% - 1240px)/2));background:var(--walnut)}
+body.hesper-page .ae-home #story.ae-story-pinned .ae-about{display:contents}
+body.hesper-page .ae-home #story .ae-story-text{position:relative;z-index:2;min-width:0;overflow-wrap:break-word;text-align:left}
+body.hesper-page .ae-home #story.ae-story-pinned .ae-story-text{grid-area:1/1;align-self:center;justify-self:start;width:min(48%,600px);max-width:600px;margin:0;overflow:visible}
+body.hesper-page .ae-home #story .ae-story-text .ae-heading{width:100%;max-width:none;margin:0 0 22px;text-align:left;opacity:1;visibility:visible}
+body.hesper-page .ae-home #story .ae-story-text .ae-kicker{color:var(--bronze);text-shadow:0 2px 9px #07152e;margin-bottom:10px}
+body.hesper-page .ae-home #story .ae-story-text h2{color:#f3fbff;text-shadow:0 2px 16px #07152e}
+body.hesper-page .ae-home #story .ae-story-content p{color:#f3fbff;text-shadow:0 2px 9px #07152e;line-height:1.7}
+body.hesper-page .ae-home #story .ae-story-content{color:#f3fbff;text-shadow:0 2px 9px #07152e}
+body.hesper-page .ae-home #story .ae-story-text .ae-link{box-shadow:0 4px 22px rgba(41,185,241,.24)}
+body.hesper-page .ae-home #story.ae-story-pinned .ae-story-satellite{grid-area:1/1;align-self:center;justify-self:center;width:min(48vw,640px);margin:0;z-index:1;transform:translate(var(--story-x,0px),var(--story-y,0px)) rotate(var(--story-rotate,0deg)) scale(var(--story-scale,.68))}
+body.hesper-page .ae-home #story:not(.ae-story-pinned) .ae-story-satellite{transform:translate(var(--story-x,0px),var(--story-y,0px)) rotate(var(--story-rotate,0deg)) scale(var(--story-scale,1))}
+body.hesper-page .ae-home #story.ae-story-pinned > .ae-wrap::before,body.hesper-page .ae-home #story.ae-story-timeline:not(.ae-story-pinned)::before{content:"";position:absolute;inset:-9%;z-index:-1;pointer-events:none;background:url('../images/about-earth.webp') center/cover no-repeat;transform:translate3d(var(--story-earth-x,0px),var(--story-earth-y,0px),0);will-change:transform}
+body.hesper-page .ae-home #story.ae-story-pinned > .ae-wrap::after,body.hesper-page .ae-home #story.ae-story-timeline:not(.ae-story-pinned)::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,var(--walnut) 0%,rgba(7,21,46,.97) 5%,rgba(7,21,46,.78) 13%,rgba(7,21,46,.25) 34%,rgba(7,21,46,.36) 65%,var(--walnut) 100%),linear-gradient(90deg,rgba(7,21,46,.98) 0%,rgba(7,21,46,.92) 37%,rgba(7,21,46,.26) 62%,rgba(7,21,46,.08) 84%)}
+@media(max-width:900px){
+ body.hesper-page .ae-home #story.ae-story-pinned > .ae-wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;row-gap:20px;}
+ body.hesper-page .ae-home #story.ae-story-pinned .ae-story-satellite{grid-area:1/1;width:min(76vw,420px,38vh);justify-self:center;align-self:center;}
+ body.hesper-page .ae-home #story.ae-story-pinned .ae-story-text{grid-area:2/1;width:100%;max-width:640px;justify-self:center;align-self:start;text-align:left}
+ body.hesper-page .ae-home #story.ae-story-pinned > .ae-wrap::after,body.hesper-page .ae-home #story.ae-story-timeline:not(.ae-story-pinned)::after{background:linear-gradient(180deg,var(--walnut) 0%,rgba(7,21,46,.95) 6%,rgba(7,21,46,.46) 20%,rgba(7,21,46,.60) 34%,rgba(7,21,46,.94) 50%,rgba(7,21,46,.96) 76%,var(--walnut) 100%)}
+ body.hesper-page .ae-home #story .ae-story-text .ae-heading{margin-bottom:16px}
+ body.hesper-page .ae-home #story:not(.ae-story-pinned) .ae-story-satellite{width:min(86vw,460px);grid-row:1;justify-self:center}
+ body.hesper-page .ae-home #story:not(.ae-story-pinned) .ae-story-text{grid-row:2}
+}
+@media(prefers-reduced-motion:reduce){body.hesper-page .ae-home #story.ae-story-timeline .ae-story-satellite{transform:none;opacity:1!important}}
+
+/* Homepage contact only: independent starfield and scroll-driven Earth. */
+body.hesper-page .ae-home > #book.ae-section{position:relative;isolation:isolate;overflow:clip;border-top:0;background:var(--walnut)}
+body.hesper-page .ae-home > #book.ae-contact-pinned{height:calc(var(--contact-fold) + var(--contact-travel));padding:0;overflow:visible;background:var(--walnut)}
+body.hesper-page .ae-home > #book.ae-contact-pinned > .ae-wrap{position:sticky;top:var(--contact-top);height:var(--contact-fold);width:100%;max-width:none;margin:0;padding:32px max(5%,calc((100% - 1240px)/2));box-sizing:border-box;isolation:isolate;overflow:clip;align-content:center;background:var(--walnut)}
+body.hesper-page .ae-home > #book > .ae-wrap > .ae-contact-sky{position:absolute;inset:-7%;z-index:-3;pointer-events:none;background:url('../images/contact-starfield.webp') center/cover no-repeat;animation:ae-contact-star-drift 20s ease-in-out infinite alternate;will-change:transform}
+@keyframes ae-contact-star-drift{from{transform:translate3d(-2.6%,-1.8%,0) scale(1.03)}to{transform:translate3d(2.6%,1.8%,0) scale(1.065)}}
+body.hesper-page .ae-home > #book > .ae-wrap::before{content:"";position:absolute;inset:auto;left:50%;top:50%;width:min(76%,1100px);height:90%;z-index:-2;pointer-events:none;background:url('../images/contact-earth-cutout.webp') center/contain no-repeat;transform:translate3d(calc(-50% + var(--contact-earth-x,0px)),-50%,0) perspective(1100px) rotateY(var(--contact-earth-tilt,0deg)) rotate(var(--contact-earth-r,0deg)) scale(var(--contact-earth-scale,.72));will-change:transform}
+body.hesper-page .ae-home > #book > .ae-wrap::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,var(--walnut) 0%,rgba(7,21,46,.85) 10%,rgba(7,21,46,.12) 36%,rgba(7,21,46,.18) 70%,var(--walnut) 100%),linear-gradient(90deg,rgba(7,21,46,.88),rgba(7,21,46,.34) 52%,rgba(7,21,46,.24))}
+body.hesper-page .ae-home > #book .ae-heading h2,body.hesper-page .ae-home > #book .ae-contact p{color:#f3fbff;text-shadow:0 2px 12px #07152e}
+body.hesper-page .ae-home > #book .ae-kicker,body.hesper-page .ae-home > #book .ae-contact .ae-link{color:#29b9f1;text-shadow:0 2px 8px #07152e}
+body.hesper-page .ae-home > #book .ae-contact{background:rgba(7,21,46,.76);overflow-wrap:anywhere;min-width:0}
+@media(max-width:900px){body.hesper-page .ae-home > #book.ae-contact-pinned > .ae-wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 5%}body.hesper-page .ae-home > #book > .ae-wrap::before{width:96%;height:75%;background-size:contain}}
+@media(prefers-reduced-motion:reduce){body.hesper-page .ae-home > #book > .ae-wrap > .ae-contact-sky{animation:none;transform:none}body.hesper-page .ae-home > #book > .ae-wrap::before{transform:translate3d(-35%,-50%,0) scale(.9)}}
+
+/* Homepage contact: reserve a separate Earth row above the text on phones. */
+@media(max-width:600px){
+ body.hesper-page .ae-home > #book.ae-section{padding:0}
+ body.hesper-page .ae-home > #book > .ae-wrap,
+ body.hesper-page .ae-home > #book.ae-contact-pinned > .ae-wrap{
+  --contact-earth-space:clamp(140px,58vw,250px);
+  display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:var(--contact-earth-space) auto auto;
+  gap:16px;align-items:center;align-content:center;
+  width:100%;max-width:none;padding:24px 5%;isolation:isolate;overflow:clip;
+ }
+ body.hesper-page .ae-home > #book:not(.ae-contact-pinned) > .ae-wrap{position:relative}
+ body.hesper-page .ae-home > #book > .ae-wrap::before{
+  position:relative;inset:auto;grid-area:1/1;width:100%;height:100%;
+  transform:translate3d(var(--contact-earth-x,0px),0,0) perspective(1100px) rotateY(var(--contact-earth-tilt,0deg)) rotate(var(--contact-earth-r,0deg)) scale(var(--contact-earth-scale,.72));
+ }
+ body.hesper-page .ae-home > #book > .ae-wrap > .ae-heading{grid-area:2/1;margin:0}
+ body.hesper-page .ae-home > #book > .ae-wrap > .ae-contact{grid-area:3/1}
+ body.hesper-page .ae-home > #book > .ae-wrap::after{
+  background:linear-gradient(180deg,var(--walnut) 0%,rgba(7,21,46,.45) 8%,rgba(7,21,46,.08) 26%,rgba(7,21,46,.20) 44%,rgba(7,21,46,.78) 67%,var(--walnut) 100%);
+ }
+}
+@media(max-width:600px) and (prefers-reduced-motion:reduce){
+ body.hesper-page .ae-home > #book > .ae-wrap::before{transform:scale(.94)}
+}
+
+
+/* Portfolio showcase only. Original section heading and CTA styles are inherited. */
+body.hesper-page .ae-home #experience .ae-portfolio-shell{margin:0;min-width:0;padding:0;grid-column:1/-1}
+body.hesper-page .ae-home #experience .ae-portfolio-scroll-region{position:relative;min-width:0}
+body.hesper-page .ae-home #experience .ae-portfolio-sticky{position:relative;min-width:0}
+body.hesper-page .ae-home #experience .ae-portfolio-scroll-region.is-pinned{height:calc(var(--portfolio-height) + var(--portfolio-travel))}
+body.hesper-page .ae-home #experience .ae-portfolio-scroll-region.is-pinned .ae-portfolio-sticky{position:sticky;top:var(--portfolio-top)}
+body.hesper-page .ae-home #experience .ae-portfolio-heading-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:28px}
+body.hesper-page .ae-home #experience .ae-portfolio-heading-row>.ae-heading,body.hesper-page .ae-home #experience .ae-portfolio-heading-row>.ae-page-action{margin:0 0 24px}
+body.hesper-page .ae-home #experience .ae-portfolio-browser{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,2.45fr);gap:clamp(24px,3vw,40px);align-items:center;padding:clamp(30px,5vh,55px) 0;border-block:1px solid var(--seam)}
+body.hesper-page .ae-home #experience .ae-portfolio-nav{display:flex;flex-direction:column;min-width:0;align-self:center}
+body.hesper-page .ae-home #experience .ae-portfolio-nav-button{appearance:none;display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:center;min-width:0;width:100%;padding:12px 0;border:0;border-bottom:1px solid rgba(176,204,224,.15);border-radius:0;background:none;box-shadow:none;color:var(--mute);text-align:left;white-space:normal;text-transform:none;letter-spacing:0;font:400 16px/1.4 var(--text);cursor:pointer;transition:color .22s}
+body.hesper-page .ae-home #experience .ae-portfolio-nav-button:is(:hover,:focus-visible,.is-active){color:var(--bronze);background:none;transform:none}
+body.hesper-page .ae-home #experience .ae-portfolio-nav-button:focus-visible,body.hesper-page .ae-home #experience .ae-portfolio-controls button:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+body.hesper-page .ae-home #experience .ae-portfolio-nav-index{font:400 11px/1.4 var(--mono);letter-spacing:.04em;color:inherit}
+body.hesper-page .ae-home #experience .ae-portfolio-nav-title{display:block;min-width:0;overflow-wrap:anywhere;white-space:normal;font:inherit}
+body.hesper-page .ae-home #experience .ae-portfolio-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,2.6vw,36px);align-items:center;min-width:0}
+body.hesper-page .ae-home #experience .ae-portfolio-copy-stack,body.hesper-page .ae-home #experience .ae-portfolio-visual-stack{display:grid;align-items:center;min-width:0}
+body.hesper-page .ae-home #experience .ae-portfolio-panel,body.hesper-page .ae-home #experience .ae-portfolio-figure{grid-area:1/1;min-width:0;margin:0;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px);transition:opacity .35s ease,transform .45s var(--ease),visibility .35s}
+/* Keep all panels in the grid for stable height, but only expose the active one. */
+body.hesper-page .ae-home #experience .ae-portfolio-panel[hidden],body.hesper-page .ae-home #experience .ae-portfolio-figure[hidden]{display:block;visibility:hidden;opacity:0}
+body.hesper-page .ae-home #experience .ae-portfolio-panel.is-active,body.hesper-page .ae-home #experience .ae-portfolio-figure.is-active{visibility:visible;opacity:1;transform:none;pointer-events:auto}
+body.hesper-page .ae-home #experience .ae-portfolio-meta{display:block;margin:0 0 18px;color:var(--bronze);font:400 12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+body.hesper-page .ae-home #experience .ae-portfolio-panel h3{font-family:var(--display);font-size:clamp(30px,3.05vw,46px);font-weight:400;letter-spacing:-.025em;line-height:1.1;text-wrap:wrap;overflow-wrap:anywhere;max-width:none;margin:0 0 18px;color:var(--stone)}
+body.hesper-page .ae-home #experience .ae-portfolio-panel p{font:400 16px/1.7 var(--text);color:var(--mute);margin:0;max-width:38ch;overflow-wrap:anywhere}
+body.hesper-page .ae-home #experience .ae-portfolio-visual-frame{position:relative;display:grid;place-items:center;aspect-ratio:2/1;width:100%;overflow:hidden;background:var(--walnut-2);border:1px solid rgba(176,204,224,.14)}
+body.hesper-page .ae-home #experience .ae-portfolio-visual-frame img{display:block;width:100%;height:100%;object-fit:contain;max-width:100%;max-height:100%;margin:0}
+body.hesper-page .ae-home #experience .ae-portfolio-figure figcaption{margin:12px 0 0;text-align:right;color:var(--mute);font:400 11px/1.5 var(--mono);letter-spacing:0;overflow-wrap:anywhere}
+body.hesper-page .ae-home #experience .ae-portfolio-explore{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:18px;padding:16px 0 0;min-width:0}
+body.hesper-page .ae-home #experience .ae-portfolio-explore-label{font:400 13px/1.5 var(--text);color:var(--mute);white-space:nowrap}
+body.hesper-page .ae-home #experience .ae-portfolio-controls{display:flex;align-items:center;gap:8px;position:static;margin:0}
+body.hesper-page .ae-home #experience .ae-portfolio-controls button{display:grid;place-items:center;width:42px;height:42px;min-width:42px;min-height:42px;padding:0;border:1px solid rgba(176,204,224,.35);border-radius:50%;background:none;color:var(--stone);cursor:pointer;transition:color .2s,border-color .2s}
+body.hesper-page .ae-home #experience .ae-portfolio-controls button:disabled{opacity:.35;cursor:default}
+body.hesper-page .ae-home #experience .ae-portfolio-controls button:not(:disabled):hover{color:var(--bronze);border-color:var(--bronze)}
+body.hesper-page .ae-home #experience .ae-portfolio-progress{display:block;position:relative;width:100%;min-width:0;height:2px;background:rgba(176,204,224,.25);overflow:hidden}
+body.hesper-page .ae-home #experience .ae-portfolio-progress-track{display:none}
+body.hesper-page .ae-home #experience .ae-portfolio-progress-fill{display:block;position:absolute;inset:0 auto 0 0;width:12.5%;height:100%;background:var(--bronze);transition:width .35s ease}
+@media(max-width:1100px){body.hesper-page .ae-home #experience .ae-portfolio-browser{grid-template-columns:minmax(0,.7fr) minmax(0,2.5fr);gap:24px}body.hesper-page .ae-home #experience .ae-portfolio-nav-button{font-size:15px}}
+@media(max-width:900px){
+ body.hesper-page .ae-home #experience .ae-portfolio-heading-row{grid-template-columns:minmax(0,1fr);gap:0}
+ body.hesper-page .ae-home #experience .ae-portfolio-heading-row>.ae-page-action{justify-content:center}
+ body.hesper-page .ae-home #experience .ae-portfolio-browser{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 0}
+ body.hesper-page .ae-home #experience .ae-portfolio-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 14px}
+ body.hesper-page .ae-home #experience .ae-portfolio-nav-button{font-size:14px;padding:9px 0;grid-template-columns:18px minmax(0,1fr);gap:5px}
+ body.hesper-page .ae-home #experience .ae-portfolio-panel h3{font-size:clamp(28px,4.6vw,38px)}
+}
+@media(max-width:600px){
+ body.hesper-page .ae-home #experience .ae-portfolio-browser{gap:18px;padding:18px 0}
+ body.hesper-page .ae-home #experience .ae-portfolio-nav{display:flex;flex-direction:row;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--seam) transparent;gap:14px;padding:0 0 5px;overscroll-behavior-x:contain}
+ body.hesper-page .ae-home #experience .ae-portfolio-nav-button{width:auto;flex:none;white-space:nowrap;grid-template-columns:auto auto;min-height:42px}
+ body.hesper-page .ae-home #experience .ae-portfolio-nav-title{white-space:nowrap}
+ body.hesper-page .ae-home #experience .ae-portfolio-content{grid-template-columns:minmax(0,1fr);gap:18px}
+ body.hesper-page .ae-home #experience .ae-portfolio-visual-stack{grid-row:1}
+ body.hesper-page .ae-home #experience .ae-portfolio-visual-frame{aspect-ratio:16/9}
+ body.hesper-page .ae-home #experience .ae-portfolio-figure figcaption{margin-top:7px;font-size:10px}
+ body.hesper-page .ae-home #experience .ae-portfolio-meta{margin-bottom:8px}
+ body.hesper-page .ae-home #experience .ae-portfolio-panel h3{font-size:30px;margin-bottom:10px}
+ body.hesper-page .ae-home #experience .ae-portfolio-panel p{font-size:15px;line-height:1.55;max-width:none}
+ body.hesper-page .ae-home #experience .ae-portfolio-explore{gap:10px;grid-template-columns:auto auto minmax(0,1fr)}
+ body.hesper-page .ae-home #experience .ae-portfolio-explore-label{font-size:12px}
+ body.hesper-page .ae-home #experience .ae-portfolio-controls button{width:38px;height:38px;min-width:38px;min-height:38px}
+}
+@media(prefers-reduced-motion:reduce){body.hesper-page .ae-home #experience .ae-portfolio-shell *{transition:none!important}}
+
+/* About Us reveal elements retain their layout space and never reverse after entry. */
+body.hesper-page .ae-home #story .ae-story-stage:not(.ae-story-revealed){opacity:0;visibility:hidden;pointer-events:none;}
+@media(max-width:900px){
+ body.hesper-page .ae-home #story.ae-story-pinned .ae-story-satellite{width:min(68vw,350px,32vh)}
+ body.hesper-page .ae-home #story.ae-story-pinned .ae-story-text{width:100%;max-width:640px}
+}
+@media(max-width:600px){
+ body.hesper-page .ae-home #story.ae-story-pinned > .ae-wrap{row-gap:12px;padding-block:16px}
+ body.hesper-page .ae-home #story.ae-story-pinned .ae-story-satellite{width:min(66vw,260px,29vh)}
+ body.hesper-page .ae-home #story .ae-story-text .ae-heading{margin-bottom:14px}
+ body.hesper-page .ae-home #story .ae-story-content p{line-height:1.55;margin-bottom:12px}
+}
+
+/* Homepage Contact Us: reference two-column frame over the existing moving Earth. */
+body.hesper-page:not(.ae-inner-page) .ae-home > #book.ae-section{padding:0;}
+body.hesper-page:not(.ae-inner-page) .ae-home > #book > .ae-wrap,
+body.hesper-page:not(.ae-inner-page) .ae-home > #book.ae-contact-pinned > .ae-wrap{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;align-items:center;align-content:center;gap:0;
+ width:100%;max-width:none;margin:0;padding:60px max(5%,calc((100% - 1240px)/2));isolation:isolate;overflow:clip;box-sizing:border-box;
+}
+body.hesper-page:not(.ae-inner-page) .ae-home > #book:not(.ae-contact-pinned) > .ae-wrap{position:relative;min-height:min(650px,100svh);}
+body.hesper-page:not(.ae-inner-page) .ae-home > #book.ae-contact-pinned > .ae-wrap{padding-block:32px;}
+body.hesper-page .ae-home > #book .ae-contact-frame{
+ grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center;gap:clamp(28px,4vw,60px);
+ padding:clamp(30px,4.3vw,60px);border:1px solid var(--seam);border-radius:24px;
+ background:linear-gradient(105deg,rgba(7,21,46,.89),rgba(7,21,46,.52) 52%,rgba(7,21,46,.68));
+ box-shadow:0 16px 52px rgba(0,0,0,.16);min-width:0;
+}
+body.hesper-page .ae-home > #book .ae-contact-frame .ae-heading{margin:0;text-align:left;min-width:0;}
+body.hesper-page .ae-home > #book .ae-contact-frame .ae-heading p{margin:20px 0 28px;color:var(--stone);max-width:40ch;font-size:16px;line-height:1.75;}
+body.hesper-page .ae-home > #book .ae-contact-frame .ae-contact-details{display:grid;gap:0;padding:0;background:none;border:0;border-radius:0;text-align:left;min-width:0;}
+body.hesper-page .ae-home > #book .ae-contact-row{padding:14px 0 16px;border-bottom:1px solid var(--seam);min-width:0;overflow-wrap:anywhere;}
+body.hesper-page .ae-home > #book .ae-contact-row:first-child{padding-top:0;}
+body.hesper-page .ae-home > #book .ae-contact-row:last-child{padding-bottom:0;border-bottom:0;}
+body.hesper-page .ae-home > #book .ae-contact-row > span{display:block;margin:0 0 7px;color:var(--bronze);font:600 12px/1.5 var(--text);text-transform:uppercase;letter-spacing:.1em;}
+body.hesper-page .ae-home > #book .ae-contact-row :is(a,p,address){display:block;margin:0;color:var(--stone);font:400 16px/1.65 var(--text);font-style:normal;text-decoration:none;text-shadow:0 2px 10px #07152e;}
+body.hesper-page .ae-home > #book .ae-contact-row a:hover{color:var(--bronze);}
+body.hesper-page .ae-home > #book .ae-contact-row address p{margin:0;}
+@media(max-width:900px){body.hesper-page .ae-home > #book .ae-contact-frame{gap:28px;padding:30px;}}
+@media(max-width:700px){body.hesper-page .ae-home > #book .ae-contact-frame{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px;}body.hesper-page .ae-home > #book .ae-contact-frame .ae-heading p{margin:14px 0 20px;}body.hesper-page .ae-home > #book .ae-contact-row{padding-block:12px;} }
+@media(max-width:600px){
+ body.hesper-page:not(.ae-inner-page) .ae-home > #book > .ae-wrap,
+ body.hesper-page:not(.ae-inner-page) .ae-home > #book.ae-contact-pinned > .ae-wrap{grid-template-rows:var(--contact-earth-space) auto;gap:16px;padding:24px 5% 40px;min-height:0;}
+ body.hesper-page .ae-home > #book .ae-contact-frame{grid-area:2/1;padding:clamp(18px,5vw,26px);border-radius:18px;}
+ body.hesper-page .ae-home > #book .ae-contact-row :is(a,p,address){font-size:16px;}
+}
