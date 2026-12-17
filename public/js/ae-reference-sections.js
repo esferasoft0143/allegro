@@ -4,7 +4,7 @@
  const root=document.getElementById('capabilities');if(!root)return;const find=s=>Array.from(root.querySelectorAll(s));
  const rows=find('.ae-i-item button'),details=find('.ae-i-detail'),shots=find('.ae-i-shot'),ticks=find('.ae-i-tick'),counter=root.querySelector('output'),bar=root.querySelector('.ae-i-track i');
  if(!root||!rows.length)return; const count=rows.length,last=Math.max(1,count-1);
- const reduce=matchMedia('(prefers-reduced-motion: reduce)'),desktop=matchMedia('(min-width:901px) and (min-height:760px)');
+ const reduceMQ=matchMedia('(prefers-reduced-motion: reduce)'),tabletMQ=matchMedia('(min-width:768px) and (max-width:1024px)'),reduce={get matches(){return reduceMQ.matches||tabletMQ.matches},addEventListener(t,f){reduceMQ.addEventListener(t,f);tabletMQ.addEventListener(t,f)}},desktop=matchMedia('(min-width:901px) and (min-height:760px)');
  let scroll,tween,active=-1,position=0;
  const gs=window.gsap,st=window.ScrollTrigger;
  const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>x*x*(3-2*x);
@@ -58,8 +58,9 @@
  // Use the original WordPress product image exclusively; retain scroll transitions.
  if(!window.gsap||!window.ScrollTrigger)return;
  gsap.registerPlugin(ScrollTrigger);
- gsap.matchMedia().add({desktop:'(min-width:1001px) and (min-height:720px)',reduce:'(prefers-reduced-motion:reduce)',base:'all'},ctx=>{
- const {desktop,reduce}=ctx.conditions;
+ gsap.matchMedia().add({desktop:'(min-width:1001px) and (min-height:720px)',reduceMotion:'(prefers-reduced-motion:reduce)',tablet:'(min-width:768px) and (max-width:1024px)',base:'all'},ctx=>{
+ // Tablets use the static layout with no scroll effects, like reduced motion.
+ const {desktop}=ctx.conditions,reduce=ctx.conditions.reduceMotion||ctx.conditions.tablet;
  if(!desktop||reduce||frames.length<2){
    frames.forEach((frame,i)=>{
      const art=frame.querySelector('.pf-art');
@@ -110,7 +111,7 @@
  const space=section.querySelector('.oem-space'),stage=section.querySelector('.oem-stage'),wrap=section.querySelector('.oem-wrap'),controls=section.querySelector('.oem-controls');
  if(!logos.length||!sky||!space||!stage||!wrap||!controls)return;
  const count=logos.length,last=Math.max(1,count-1);
- const reduced=matchMedia('(prefers-reduced-motion: reduce)'),large=matchMedia('(min-width:951px) and (min-height:760px)');
+ const reducedMQ=matchMedia('(prefers-reduced-motion: reduce)'),tabletMQ=matchMedia('(min-width:768px) and (max-width:1024px)'),reduced={get matches(){return reducedMQ.matches||tabletMQ.matches},addEventListener(t,f){reducedMQ.addEventListener(t,f);tabletMQ.addEventListener(t,f)}},large=matchMedia('(min-width:951px) and (min-height:760px)');
  let current=0,lastAuto=-1,pinned=false,move=null,raf=0,layoutFrame=0;
  const clamp=x=>Math.min(1,Math.max(0,x));
  // Original reference trajectory, scale, ring angle, spoke and traveller geometry.

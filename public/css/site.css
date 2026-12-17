@@ -9,6 +9,24 @@
  body.hesper-page:not(.ae-inner-page) .hero-ui .beat{width:min(60vw,560px);max-width:none}
  body.hesper-page:not(.ae-inner-page) .hero-ui .beat h2{font-size:clamp(46px,6.2vw,66px);line-height:1.05}
 }
+/* Tablets only (768–1024px): centre the "right" banner headings (02 / Products, 05 / Quality) over the rocket. */
+@media (min-width:768px) and (max-width:1024px){
+ body.hesper-page:not(.ae-inner-page) .hero-ui .beat.right{left:0;right:0;margin-inline:auto;text-align:center;transform:translateY(calc((1 - var(--o,0))*24px))}
+}
+/* Tablets only (768–1024px): scroll scenes are off there (see ae-section-motion.js / ae-reference-sections.js),
+   so keep each section at its content height with a compact, even 48px top and bottom. */
+@media (min-width:768px) and (max-width:1024px){
+ html body.hesper-page .ae-home > .ae-section:not(.ae-reference):not(#book),
+ html body.hesper-page .ae-home > #story.ae-story-timeline{padding-block:48px}
+ html body.hesper-page .ae-home > #capabilities.ae-reference .ae-i-shell{padding-block:48px}
+ html body.hesper-page .ae-home > #experience.ae-reference .pf-head{padding-top:48px}
+ html body.hesper-page .ae-home > #experience.ae-reference .pf-foot{padding:0}
+ html body.hesper-page .ae-home > #experience.ae-reference .pf-frames{padding-bottom:48px}
+ html body.hesper-page .ae-home > #oem-partners.ae-reference .oem-stage{min-height:0;padding-block:48px}
+ html body.hesper-page:not(.ae-inner-page) .ae-home > #book:not(.ae-contact-pinned) > .ae-wrap{min-height:0;padding-block:48px}
+ html body.hesper-page .ae-home #story.ae-story-timeline .ae-story-satellite{transform:none;opacity:1}
+ .ae-motion-word{transform:none!important;translate:none!important;opacity:1!important}
+}
 /* Phones: keep a little more air between the floating header and the banner headings. */
 @media (max-width:767px){
  body.hesper-page:not(.ae-inner-page) .hero-ui .beat{top:max(40px,calc(128px - var(--ae-header-clearance)))}

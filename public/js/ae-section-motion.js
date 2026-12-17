@@ -3,7 +3,10 @@
 'use strict';
 const root=document.querySelector('body.hesper-page main.ae-home');
 if(!root||!Element.prototype.animate)return;
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+// Tablets (768–1024px) get the static, no-scroll-effect layout (same path as reduced motion):
+// pinned scenes there left large empty bands above and below the content.
+const reducedMQ=matchMedia('(prefers-reduced-motion: reduce)'),tabletMQ=matchMedia('(min-width:768px) and (max-width:1024px)');
+const reduced={get matches(){return reducedMQ.matches||tabletMQ.matches},addEventListener(t,f){reducedMQ.addEventListener(t,f);tabletMQ.addEventListener(t,f)}};
 const desktop=matchMedia('(min-width: 901px)');
 const clamp=x=>Math.max(0,Math.min(1,x));
 const jobs=[];
